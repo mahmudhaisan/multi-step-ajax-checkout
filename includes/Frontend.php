@@ -1,6 +1,6 @@
 <?php
 
-namespace Multi\Checkout;
+namespace Jackpot\Lottery;
 
 /**
  * Frontend Handler Class

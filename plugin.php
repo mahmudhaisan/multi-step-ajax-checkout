@@ -1,15 +1,15 @@
 <?php
 
 /**
- * Plugin Name: Multi Step Ajax Checkout
+ * Plugin Name: Progressive Simple Jackpot Lottery
  * Plugin URI: https://github.com/mahmudhaisan/
- * Description: Multi Step Ajax Product Checkout
- * Version: 1.1
- * Author: Mahmud haisan
+ * Description: Progressive Simple Jackpot Lottery
+ * Version: 1.0.0
+ * Author: Mahmudul Hasan
  * Author URI: https://github.com/mahmudhaisan
- * Developer: Mahmud Haisan
+ * Developer: Mahmudul Hasan
  * Developer URI: https://github.com/mahmudhaisan
- * Text Domain: msac493
+ * Text Domain: psjl
  * Domain Path: /languages
  * License: GNU General Public License v3.0
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -24,7 +24,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 /**
  * The Main Plugin Class
  */
-final class Multi_Step_Ajax_Checkout
+final class Progressive_Jackpot_Lottery
 {
 
     /**
@@ -41,7 +41,10 @@ final class Multi_Step_Ajax_Checkout
         $this->define_Plugin_comstants();
         register_activation_hook(__FILE__, [$this, 'activate']); // activation hook
         add_action('plugins_loaded', [$this, 'init_plugin']); //plugin init
+      
+        add_action('wp_enqueue_scripts', [$this, 'register_scripts']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_files']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueue_files']);
     }
 
     /**
@@ -63,12 +66,12 @@ final class Multi_Step_Ajax_Checkout
      */
     public function define_Plugin_comstants()
     {
-        define('MULTI_STEP_AJAX_PLUGIN_VERSION', self::VERSION);
-        define('MULTI_STEP_AJAX_FILE_PATH', __FILE__);
-        define('MULTI_STEP_AJAX_DIR_PATH', __DIR__);
-        define('MULTI_STEP_AJAX_PLUGINS_DIR_PATH', plugin_dir_path(__FILE__));
-        define('MULTI_STEP_AJAX_PLUGIN_URL', plugins_url('', MULTI_STEP_AJAX_FILE_PATH));
-        define('MULTI_STEP_AJAX_PLUGIN_ASSETS', MULTI_STEP_AJAX_PLUGIN_URL . '/assets');
+        define('PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_VERSION', self::VERSION);
+        define('PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_FILE_PATH', __FILE__);
+        define('PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_DIR_PATH', __DIR__);
+        define('PROGRESSIVE_SIMPLE_JACKPOT_PLUGINS_DIR_PATH', plugin_dir_path(__FILE__));
+        define('PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_URL', plugins_url('', PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_FILE_PATH));
+        define('PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_ASSETS', PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_URL . '/assets');
     }
 
     /**
@@ -78,9 +81,17 @@ final class Multi_Step_Ajax_Checkout
      */
     public function activate()
     {
-
-        update_option('multi_step_ajax_plugin_version', MULTI_STEP_AJAX_PLUGIN_VERSION);
+        if (!class_exists('WooCommerce')) {
+            deactivate_plugins(plugin_basename(__FILE__)); // Deactivate plugin
+            wp_die(
+                __('This plugin requires WooCommerce to be installed and activated.', 'psjl'),
+                'Plugin Activation Error',
+                array('back_link' => true)
+            );
+        }
+        update_option('progressive_jackpot_plugin_version', PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_VERSION);
     }
+
 
     /**
      * plugins activity after activating the plugin
@@ -92,51 +103,66 @@ final class Multi_Step_Ajax_Checkout
         // works for backend
         if (is_admin()) {
             // admin menu class initialize
-            new Multi\Checkout\Admin();
+            new Jackpot\Lottery\Admin();
         } else { // for elsewhere
-            new Multi\Checkout\Frontend(); // Frontend class initialize
+            new Jackpot\Lottery\Frontend(); // Frontend class initialize
         }
     }
 
-    //enqueue files
-    public function enqueue_files()
-    {
-        $woo_currency_symbol = get_woocommerce_currency_symbol();
-        // styles
-        wp_enqueue_style('bootstrap-file', MULTI_STEP_AJAX_PLUGIN_ASSETS . '/css/bootstrap.min.css');
-        wp_enqueue_style('datepicker-file', MULTI_STEP_AJAX_PLUGIN_ASSETS . '/css/bootstrap-datepicker.css');
-        wp_enqueue_style('style-file', MULTI_STEP_AJAX_PLUGIN_ASSETS . '/css/style.css');
-        wp_enqueue_style('fontawesome-file', MULTI_STEP_AJAX_PLUGIN_ASSETS . '/css/all.min.css');
-        wp_enqueue_style('fontawesome-file', MULTI_STEP_AJAX_PLUGIN_ASSETS . '/css/fontawesome.min.css');
 
-        //scripts
-        wp_enqueue_script('bootstrap-file', MULTI_STEP_AJAX_PLUGIN_ASSETS . '/js/bootstrap.min.js', array('jquery'), false, true);
-        wp_enqueue_script('script_multi_step_accordion', MULTI_STEP_AJAX_PLUGIN_ASSETS . '/js/accordion-multi-step-form.js', array('jquery'), false, true);
-        wp_enqueue_script('live-search-script', MULTI_STEP_AJAX_PLUGIN_ASSETS . '/js/jquery.live.search.min.js', array('jquery'), false, true);
-        // wp_enqueue_script('datepicker-script', MULTI_STEP_AJAX_PLUGIN_ASSETS . '/js/bootstrap-datepicker.js', array('jquery'), false, true);
-        // wp_enqueue_script('jqueryui-script', MULTI_STEP_AJAX_PLUGIN_ASSETS . '/js/jquery-ui.js', array('jquery'), false, true);
-        wp_enqueue_script('script_file', MULTI_STEP_AJAX_PLUGIN_ASSETS . '/js/script.js', array('jquery'), false, true);
+
+
+    public function register_scripts()
+    {
+        // Ensure WooCommerce is active
+        if (!class_exists('WooCommerce')) {
+            return;
+        }
+
+        // Register Bootstrap (but don't enqueue it yet)
+        wp_register_style('bootstrap-css', PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_ASSETS . '/css/bootstrap.min.css');
+        wp_register_script('bootstrap-js', PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_ASSETS . '/js/bootstrap.min.js', array('jquery'), false, true);
+
+        // Register main styles & scripts
+        wp_register_style('psjl-style', PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_ASSETS . '/css/style.css');
+        wp_register_script('psjl-script', PROGRESSIVE_SIMPLE_JACKPOT_PLUGIN_ASSETS . '/js/script.js', array('jquery'), false, true);
+
+        // Localize WooCommerce currency symbol
         wp_localize_script(
-            'script_file',
-            'multistep_ajax_script',
+            'psjl-script',
+            'progressive_jackpot_lottery',
             array(
                 'ajaxurl' => admin_url('admin-ajax.php'),
-                'currency_symbol' => $woo_currency_symbol,
+                // 'currency_symbol' => get_woocommerce_currency_symbol(),
             )
         );
+
+    }
+
+
+
+    public function enqueue_files()
+    {
+
+
+        // Load your plugin's script always
+        wp_enqueue_style('bootstrap-css');
+        wp_enqueue_style('psjl-style');
+        wp_enqueue_script('psjl-script');
     }
 }
+
 
 /**
  * Initialize Main Plugin
  *
- * @return \Multi_Step_Ajax_Checkout
+ * @return \Progressive_Jackpot_Lottery
  */
 
-function sync_solutions()
+function init_simple_progressive_jackpot_class()
 {
-    return Multi_Step_Ajax_Checkout::init();
+    return Progressive_Jackpot_Lottery::init();
 }
 
 // calling the main class instance
-sync_solutions();
+init_simple_progressive_jackpot_class();

@@ -1,6 +1,6 @@
 <?php
 
-namespace Multi\Checkout\Admin;
+namespace Jackpot\Lottery\Admin;
 
 class Ajax
 {
