@@ -4,6 +4,15 @@
 
 jQuery(document).ready(function($) {
 
+  // Run a callback when an element's children change.
+  // Replaces the DOMSubtreeModified event, which browsers have removed.
+  function onChildrenChange(selector, callback) {
+    $(selector).each(function() {
+      new MutationObserver(callback).observe(this, { childList: true, subtree: true });
+    });
+  }
+
+
   var currency_symbol = multistep_ajax_script.currency_symbol;
 
     // form accordion
@@ -352,7 +361,7 @@ jQuery(document).ready(function($) {
 
 
 
- $('.single-product-added-to-cart').on('DOMSubtreeModified', function(){
+ onChildrenChange('.single-product-added-to-cart', function(){
   
   $.ajax({
     url: multistep_ajax_script.ajaxurl,
@@ -370,7 +379,7 @@ jQuery(document).ready(function($) {
 });
 
 
-$('.cart-single-page-item-added-from-main').on('DOMSubtreeModified', function(e){
+onChildrenChange('.cart-single-page-item-added-from-main', function(e){
   
  var single_product_exists_cart =  $('.product-added-single-page').length;
 

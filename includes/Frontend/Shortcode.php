@@ -210,9 +210,11 @@ class Shortcode
 <script>
 jQuery(function($) {
 
-    $('.single-product-added-to-cart').on('DOMSubtreeModified', function() {
-        $(document.body).trigger('update_checkout');
-    })
+    $('.single-product-added-to-cart').each(function() {
+        new MutationObserver(function() {
+            $(document.body).trigger('update_checkout');
+        }).observe(this, { childList: true, subtree: true });
+    });
 
     $(document).on('change', '.product-quantity-val', function() {
         $(document.body).trigger('update_checkout');

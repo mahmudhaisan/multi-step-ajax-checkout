@@ -373,7 +373,7 @@ foreach ($all_products_info as $single_product) {
                                     </div>
 
                                 </div>
-                                <div class="card mt-3 shipping-pick-up-card-2 shipping-pick-up-cards" shipping-cost="5">
+                                <div class="card mt-3 shipping-pick-up-card-2 shipping-pick-up-cards" shipping-cost="-5">
                                     <div class="card-body">
                                         <p class="mb-0 shipping-pick-up-heading">
                                             <strong> Outdoor Pick Up </strong> ($5 Discount)

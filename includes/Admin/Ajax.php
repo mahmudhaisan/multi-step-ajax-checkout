@@ -393,7 +393,8 @@ do_action('woocommerce_review_order_before_cart_contents');
 
     public function shipping_pick_up_costs()
     {
-        $shipping_cost = $_POST['shipping_cost'];
+        // Only accept the two pickup options, so a request cannot set its own discount.
+        $shipping_cost = isset($_POST['shipping_cost']) && intval($_POST['shipping_cost']) === -5 ? -5 : 0;
         WC()->session->set('selected_shipping_cost', $shipping_cost);
 
         $total = intval(WC()->cart->subtotal);
