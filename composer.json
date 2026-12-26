@@ -1,16 +1,16 @@
 {
-    "name": "mahmud/progressive_jackpot_lottery",
-    "description": "progressive jackpot lottery",
+    "name": "mahmud/multi_step_checkout",
+    "description": "Multi Step Ajax Checkout",
     "type": "wordpress-plugin",
     "license": "GPLv2",
     "authors": [{
-        "name": "Mahmudul Hasan"
+        "name": "Mahmud Haisan"
     }],
     "minimum-stability": "dev",
     "require": {},
     "autoload": {
         "psr-4": {
-            "Jackpot\\Lottery\\": "includes/"
+            "Multi\\Checkout\\": "includes/"
         },
         "files": []
     }

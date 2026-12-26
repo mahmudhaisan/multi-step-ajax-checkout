@@ -1,12 +1,10 @@
 <?php
 
-namespace Jackpot\Lottery\Admin;
-
+namespace Multi\Checkout\Admin;
 
 class Dashboard
 {
     public function dashboard_page()
     {
-        echo 13;
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Jackpot\Lottery\Admin;
+namespace Multi\Checkout\Admin;
 
 /**
  * Woo Solutions Settings Class
